@@ -40,3 +40,16 @@ $('#year').textContent=new Date().getFullYear();$('#mobileMenu').onclick=()=>$('
 const translations={ur:{'Home':'ہوم','Products':'مصنوعات','Categories':'کیٹیگریز','Custom Printing':'کسٹم پرنٹنگ','Bulk Orders':'بلک آرڈرز','About':'تعارف','Contact':'رابطہ','Basket':'باسکٹ','Explore products':'مصنوعات دیکھیں','Request a quote':'قیمت معلوم کریں','Shop by category':'کیٹیگری کے لحاظ سے دیکھیں','Packaging essentials':'پیکیجنگ مصنوعات','Frequently asked questions':'اکثر پوچھے گئے سوالات','Bulk order enquiry':'بلک آرڈر کی درخواست','Tell us what':'ہمیں بتائیں','Make every serve':'ہر پیشکش کو نمایاں بنائیں'}};
 let language='en';$('#langToggle').onclick=()=>{language=language==='en'?'ur':'en';document.documentElement.lang=language;document.documentElement.dir=language==='ur'?'rtl':'ltr';$('#langToggle').textContent=language==='ur'?'English':'اردو';document.querySelectorAll('.nav-inner a').forEach(a=>{let v=a.textContent.trim();if(language==='ur'&&translations.ur[v])a.textContent=translations.ur[v];else if(language==='en'){a.textContent=Object.keys(translations.ur).find(k=>translations.ur[k]===v)||v}});document.querySelectorAll('.cart-open').forEach(b=>{if(language==='ur')b.childNodes[0].textContent='باسکٹ ';else b.childNodes[0].textContent='Basket '});};
 renderProducts();save();
+
+/* Accessible auto-rotating hero slides */
+(()=>{
+ const slides=[...document.querySelectorAll('.hero-slide')],dots=[...document.querySelectorAll('[data-slide]')];
+ if(!slides.length)return;
+ let current=0,timer;
+ const show=(n)=>{current=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('is-active',i===current));dots.forEach((d,i)=>d.classList.toggle('is-active',i===current));};
+ const start=()=>{clearInterval(timer);timer=setInterval(()=>show(current+1),5000);};
+ dots.forEach(d=>d.addEventListener('click',()=>{show(Number(d.dataset.slide));start()}));
+ document.querySelector('#slidePrev')?.addEventListener('click',()=>{show(current-1);start()});
+ document.querySelector('#slideNext')?.addEventListener('click',()=>{show(current+1);start()});
+ start();
+})();
