@@ -42,3 +42,25 @@
 .cart-row{align-items:center}.cart-qty{display:flex;align-items:center;gap:8px}.cart-qty button{border:1px solid var(--line);border-radius:4px;padding:4px 8px;color:var(--green);background:#fff}
 @media(max-width:850px){.mobile-menu{display:inline-block}.nav-inner{display:none;flex-direction:column;align-items:flex-start;padding:10px 0}.nav-inner.menu-open{display:flex}.bulk-form-section{grid-template-columns:1fr;gap:25px}}
 @media(max-width:520px){.header-actions{margin-left:auto}.detail-layout{grid-template-columns:1fr}.detail-image{height:210px}.product-modal{padding:20px}.detail-copy h2{font-size:23px}.bulk-form-section{padding-top:45px;padding-bottom:45px}}
+
+/* Auto-rotating hero slider and privacy information */
+.hero-art{display:block!important;position:relative;overflow:hidden;min-height:330px;border-radius:10px;background:#e9e3d5!important;padding:0!important}
+.hero-slides{position:absolute;inset:0}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity .65s ease;background-image:url('assets/product-catalog-grid.svg');background-size:300% 300%;background-repeat:no-repeat;display:flex;align-items:flex-end;padding:22px}
+.hero-slide.is-active{opacity:1}
+.hero-slide span{background:#06452be8;color:#fff;padding:12px 16px;border-radius:5px;font-weight:700;font-size:13px;max-width:85%}
+.slide-products{background-position:0 0}
+.slide-print{background-position:100% 50%}
+.slide-workshop{background-position:50% 100%}
+.slider-controls{position:absolute;z-index:2;left:14px;right:14px;bottom:14px;display:flex;align-items:center;justify-content:space-between}
+.slider-controls>button{width:34px;height:34px;border:0;border-radius:50%;background:#fff;color:var(--green);font-size:24px;cursor:pointer;box-shadow:0 2px 10px #0002}
+.slider-dots{display:flex;gap:7px}
+.slider-dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#ffffff99;cursor:pointer}
+.slider-dots button.is-active{background:#fff;transform:scale(1.25)}
+.privacy-section{background:#fff;padding:55px 0;border-top:1px solid var(--line)}
+.privacy-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}
+.privacy-inner>div{max-width:800px}
+.privacy-inner h2{font:800 30px Manrope;margin:0 0 12px}
+.privacy-inner p:not(.eyebrow){font-size:12px;line-height:1.75;color:#68756b}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:11px}
+@media(max-width:520px){.hero-art{min-height:225px}.hero-slide{padding:14px}.hero-slide span{font-size:11px}.privacy-inner{align-items:flex-start;flex-direction:column}.privacy-inner h2{font-size:26px}}
