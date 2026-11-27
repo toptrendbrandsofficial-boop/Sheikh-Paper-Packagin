@@ -30,3 +30,15 @@
 .promo-visual .print-cup{display:none}
 @media(max-width:850px){.hero-art{min-height:260px;background-position:center 12%}}
 @media(max-width:520px){.hero-art{min-height:220px;background-position:center 12%}.promo-visual{min-height:190px}}
+
+/* Feature completion: product details, bulk enquiries, FAQ, language and responsive controls */
+.header-actions{display:flex;align-items:center;gap:9px}.lang-toggle,.mobile-menu{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:4px;padding:9px 12px;font-size:12px;cursor:pointer}.mobile-menu{display:none;font-size:18px;padding:5px 10px}
+.product-info .detail-btn{border:0;background:none;color:var(--green);font-weight:800;font-size:11px;padding:7px 0;cursor:pointer;text-align:left}
+.product-info .product-bottom{flex-wrap:wrap}
+.product-modal-backdrop{position:fixed;inset:0;z-index:20;background:#0b211bc9;display:none;align-items:center;justify-content:center;padding:18px}.product-modal-backdrop.open{display:flex}.product-modal{background:#fff;width:min(760px,100%);max-height:90vh;overflow:auto;border-radius:9px;padding:28px;position:relative}.modal-close{position:absolute;right:16px;top:14px;border:0;background:#f1f4ef;border-radius:50%;width:34px;height:34px;cursor:pointer}.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}.detail-image{height:290px;border-radius:6px;background:#f3eee5 url('assets/product-catalog-grid.svg') center/300% 300% no-repeat}.detail-copy h2{font-size:28px;margin:8px 0}.detail-copy p{font-size:13px;color:#68756b;line-height:1.7}.detail-copy .btn{margin-top:12px}
+.faq-section{padding-top:60px;padding-bottom:60px}.faq-list{max-width:850px;margin:25px auto 0}.faq-list details{border-bottom:1px solid var(--line);padding:17px 4px}.faq-list summary{font-weight:800;color:var(--green);font-size:14px;cursor:pointer}.faq-list details p{font-size:13px;color:#68756b;line-height:1.7;margin:12px 0 0}
+.testimonial-section{background:#f5f5ef;text-align:center;padding:60px 0}.testimonial-section h2{font-size:30px}.testimonial-note{max-width:620px;margin:12px auto;color:#68756b;font-size:13px;line-height:1.7}
+.bulk-form-section{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:start;padding-top:65px;padding-bottom:65px}.bulk-form-section>div>p:not(.eyebrow){font-size:14px;line-height:1.8;color:#68756b;max-width:430px}
+.cart-row{align-items:center}.cart-qty{display:flex;align-items:center;gap:8px}.cart-qty button{border:1px solid var(--line);border-radius:4px;padding:4px 8px;color:var(--green);background:#fff}
+@media(max-width:850px){.mobile-menu{display:inline-block}.nav-inner{display:none;flex-direction:column;align-items:flex-start;padding:10px 0}.nav-inner.menu-open{display:flex}.bulk-form-section{grid-template-columns:1fr;gap:25px}}
+@media(max-width:520px){.header-actions{margin-left:auto}.detail-layout{grid-template-columns:1fr}.detail-image{height:210px}.product-modal{padding:20px}.detail-copy h2{font-size:23px}.bulk-form-section{padding-top:45px;padding-bottom:45px}}
